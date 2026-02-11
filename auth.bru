@@ -1,0 +1,30 @@
+meta {
+  name: auth
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{BASE_URL}}/auth
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+      "username": "Bob",
+      "password": "bob-PW"
+  }
+}
+
+script:post-response {
+  var jsonData = res.getBody();
+  var token = jsonData.token;
+  
+  bru.setEnvVar("JWT_TOKEN", token);
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

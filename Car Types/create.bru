@@ -1,0 +1,27 @@
+meta {
+  name: create
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/car-types
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{JWT_TOKEN}}
+}
+
+body:json {
+  {
+    "name": "moham car",
+    "imageUrl": "amogus.com"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

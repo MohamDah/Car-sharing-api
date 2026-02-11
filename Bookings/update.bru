@@ -1,0 +1,26 @@
+meta {
+  name: update
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{BASE_URL}}/bookings/7
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{JWT_TOKEN}}
+}
+
+body:json {
+  {
+      "state": "PENDING"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

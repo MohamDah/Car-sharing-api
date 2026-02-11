@@ -1,0 +1,28 @@
+meta {
+  name: create
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{BASE_URL}}/bookings
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{JWT_TOKEN}}
+}
+
+body:json {
+  {
+      "startDate": "2026-01-27T16:52:13",
+      "endDate": "2026-01-29T16:52:13",
+      "carId": 1
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -1,0 +1,30 @@
+meta {
+  name: create
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{BASE_URL}}/cars
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{JWT_TOKEN}}
+}
+
+body:json {
+  {
+    "carTypeId": 1,
+    "name": "That's my mom's old car.",
+    "fuelType": "electric",
+    "horsepower": 120,
+    "licensePlate": "M-X 5",
+    "info": "A booster seat is in the trunk."
+  }
+}
+
+settings {
+  encodeUrl: true
+}
